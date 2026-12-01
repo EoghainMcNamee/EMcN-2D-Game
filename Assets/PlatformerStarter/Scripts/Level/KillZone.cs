@@ -10,7 +10,8 @@ namespace PlatformerStarter
         {
             if (!other.CompareTag("Player"))
             {
-                return;
+                //return;
+                Debug.Log("die");
             }
 
             PlayerRespawn respawn = other.GetComponent<PlayerRespawn>();

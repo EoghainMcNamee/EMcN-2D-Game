@@ -6,6 +6,8 @@
 //   - jump buffering: pressing Jump just before landing still jumps,
 //   - a double jump: one extra jump in the air (Extra Jumps 0 turns it off, 2 gives a triple jump).
 // Input is read in Update (every frame) and the body is moved in FixedUpdate (every physics step).
+using System.Threading;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -39,6 +41,7 @@ namespace PlatformerStarter
         [Header("Input")]
         [SerializeField] private InputActionReference moveAction;
         [SerializeField] private InputActionReference jumpAction;
+        [SerializeField] private InputActionReference timestop;
 
         [Header("Sounds")]
         [SerializeField] private AudioClip jumpSound;
@@ -62,6 +65,9 @@ namespace PlatformerStarter
             get { return isGrounded; }
         }
 
+        public bool IsFrozen;
+        public float frozentime = 3f;
+
         private void Awake()
         {
             body = GetComponent<Rigidbody2D>();
@@ -72,12 +78,14 @@ namespace PlatformerStarter
         {
             moveAction.action.Enable();
             jumpAction.action.Enable();
+            timestop.action.Enable();
         }
 
         private void OnDisable()
         {
             moveAction.action.Disable();
             jumpAction.action.Disable();
+            timestop.action.Disable();
         }
 
         private void Update()
@@ -98,6 +106,27 @@ namespace PlatformerStarter
             if (jumpAction.action.WasReleasedThisFrame())
             {
                 jumpReleased = true;
+            }
+            if (timestop.action.WasReleasedThisFrame())
+            {
+                GameManager.Instance.Freeze();
+            }
+            if (GameManager.Instance.GetIsFrozen())
+            {
+
+
+
+                if (frozentime > 0)
+                {
+                    frozentime -= Time.deltaTime;
+                  //  Debug.Log(frozentime);
+                }
+
+                if (frozentime < 0)
+                {
+                    Debug.Log("unfreeze");
+                    GameManager.Instance.Unfreeze();
+                }
             }
         }
 

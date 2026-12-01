@@ -13,12 +13,14 @@ namespace PlatformerStarter
 
         // Serialized so you can watch it change in the Inspector while playing.
         [SerializeField] private int coins;
+        private bool IsFrozen;
 
         public int Coins
         {
             get { return coins; }
         }
 
+        public float frozentime = 3f;
         private void Awake()
         {
             // Every scene has a GameManager, so you can press Play in any of them. When a second one
@@ -45,5 +47,23 @@ namespace PlatformerStarter
         {
             coins = 0;
         }
+        // Press G to stop time for 3 Seconds
+        public void Freeze()
+        {
+            IsFrozen = true;
+        }
+
+        public void Unfreeze()
+        {
+            Debug.Log("unfreeze gm");
+            IsFrozen = false;
+        }
+
+        public bool GetIsFrozen()
+        {
+            return IsFrozen;
+        }
+
+
     }
 }
