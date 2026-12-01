@@ -1,5 +1,13 @@
 fileFormatVersion: 2
 guid: cdc542c466cfa1b4f8cac2c961a93edf
+AssetOrigin:
+  serializedVersion: 1
+  productId: 410388
+  packageName: Crystal Caverns 2D Environment Pack
+  packageVersion: 1.0.0.1
+  assetPath: Assets/Gamelauncher Studio/Crystal Caverns 2D Environment Pack/Environment/Cave/props/Candle
+    Alcove.png
+  uploadId: 1002640
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -1220,11 +1228,3 @@ TextureImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 410388
-  packageName: Crystal Caverns 2D Environment Pack
-  packageVersion: 1.0.0.1
-  assetPath: Assets/Gamelauncher Studio/Crystal Caverns 2D Environment Pack/Environment/Cave/props/Candle
-    Alcove.png
-  uploadId: 1002640

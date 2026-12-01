@@ -126,6 +126,7 @@ namespace PlatformerStarter
                 {
                     Debug.Log("unfreeze");
                     GameManager.Instance.Unfreeze();
+                    frozentime = 3f;
                 }
             }
         }

@@ -31,7 +31,10 @@ namespace PlatformerStarter
             {
                 moveSpeed = 0f;
             }
-         
+           else
+            {
+                moveSpeed = 20f;
+            }
 
 
         }
