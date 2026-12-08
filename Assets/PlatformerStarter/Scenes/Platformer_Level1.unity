@@ -4317,6 +4317,7 @@ GameObject:
   m_Component:
   - component: {fileID: 649909634}
   - component: {fileID: 649909633}
+  - component: {fileID: 649909635}
   m_Layer: 0
   m_Name: Global Volume
   m_TagString: Untagged
@@ -4356,6 +4357,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &649909635
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 649909632}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af5b918a9c5ca854385bfba3c866ca5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  Intensity: 0
+  volume: {fileID: 649909633}
 --- !u!1 &654071502
 GameObject:
   m_ObjectHideFlags: 0
@@ -7893,6 +7908,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3318cecae1ae14f7b903dfa253205437, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlatformerStarter.KillZone
+  platform: {fileID: 0}
 --- !u!61 &1789154165
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8045,7 +8061,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 6.8203125
+  orthographic size: 6.8046875
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
@@ -8101,7 +8117,7 @@ MonoBehaviour:
     m_Bits: 1
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
+  m_RenderPostProcessing: 1
   m_Antialiasing: 0
   m_AntialiasingQuality: 2
   m_StopNaN: 0
