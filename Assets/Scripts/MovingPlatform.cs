@@ -26,7 +26,7 @@ namespace PlatformerStarter
             {
                 nextPosition = (nextPosition == pointA.position) ? pointB.position : pointA.position;
             }
-
+            // Freeze Platform on TimeStop
             if (GameManager.Instance.GetIsFrozen() == true)
             {
                 moveSpeed = 0f;
@@ -34,13 +34,9 @@ namespace PlatformerStarter
             else
             {
                 moveSpeed = 20f;
-                Debug.Log("moving");
+               
             }
-            if(GameManager.Instance.GetIsFrozen()==false)
-            {
-                Debug.Log("not frozen");
-            }
-
+      
     }
 
     }
