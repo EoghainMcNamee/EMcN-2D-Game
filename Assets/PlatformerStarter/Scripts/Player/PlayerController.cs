@@ -46,6 +46,7 @@ namespace PlatformerStarter
         [Header("Sounds")]
         [SerializeField] private AudioClip jumpSound;
         [SerializeField] private AudioClip doubleJumpSound;
+        [SerializeField] private AudioClip timestopSound;
 
         private Rigidbody2D body;
         private PlayerAnimator playerAnimator;
@@ -113,7 +114,10 @@ namespace PlatformerStarter
             }
             if (GameManager.Instance.GetIsFrozen())
             {
-
+           
+                {
+                    AudioManager.Instance.PlaySound(timestopSound);
+                }
 
 
                 if (frozentime > 0)

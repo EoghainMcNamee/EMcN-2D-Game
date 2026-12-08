@@ -10,12 +10,15 @@ namespace PlatformerStarter
         public Transform pointA;
         public Transform pointB;
         public float moveSpeed = 0f;
-
+        public bool IsFrozen = false;
+             
         private Vector3 nextPosition;
+        private Vector3 originalPosition;
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
         {
             nextPosition = pointB.position;
+            originalPosition = transform.position;
         }
 
 
@@ -27,18 +30,28 @@ namespace PlatformerStarter
         {
             if (collision.gameObject.CompareTag("Player"))
             {
-                // moveSpeed == 2f;
-                Debug.Log("player on platform");
                 transform.position = Vector3.MoveTowards(transform.position, nextPosition, moveSpeed * Time.deltaTime);
 
                 if (transform.position == nextPosition)
                 {
                     nextPosition = (nextPosition == pointA.position) ? pointB.position : pointA.position;
-
                 }
             }
-        }
+          
 
+            if (GameManager.Instance.GetIsFrozen() == true)
+            {
+                moveSpeed = 0f;
+            }
+            else
+            {
+                moveSpeed = 2f;
+            }
+        }
+        public void Reset()
+        {
+            transform.position = originalPosition;
+        }
 
 
 

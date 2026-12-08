@@ -71,6 +71,7 @@ namespace PlatformerStarter
             ApplyVolume(exposedParameter, sliderValue);
         }
 
+
         // The saved slider value, or 1 (full volume) if nothing has been saved yet.
         public float GetVolume(string exposedParameter)
         {

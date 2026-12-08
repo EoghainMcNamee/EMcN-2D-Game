@@ -6,6 +6,7 @@ namespace PlatformerStarter
 {
     public class KillZone : MonoBehaviour
     {
+        public MovingPlatform2 platform;
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (!other.CompareTag("Player"))
@@ -19,6 +20,8 @@ namespace PlatformerStarter
             {
                 respawn.Respawn();
             }
+
+            platform.Reset();
         }
     }
 }
